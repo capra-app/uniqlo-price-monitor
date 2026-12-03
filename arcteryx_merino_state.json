@@ -328,5 +328,49 @@
         "color_label": "Void",
         "size_label": "S",
         "url": "https://outlet.arcteryx.com/us/en/shop/mens/ionia-merino-wool-shirt-ss"
+    },
+    "https://outlet.arcteryx.com/us/en/shop/mens/frame-polo-shirt-ss|M|BLACK": {
+        "price": 120.0,
+        "list_price": 200.0,
+        "stock_status": "LowStock",
+        "in_stock": true,
+        "variant_id": "X000007208022",
+        "name": "Frame Polo Shirt SS",
+        "color_label": "Black",
+        "size_label": "M",
+        "url": "https://outlet.arcteryx.com/us/en/shop/mens/frame-polo-shirt-ss"
+    },
+    "https://outlet.arcteryx.com/us/en/shop/mens/frame-polo-shirt-ss|S|BLACK": {
+        "price": 120.0,
+        "list_price": 200.0,
+        "stock_status": "InStock",
+        "in_stock": true,
+        "variant_id": "X000007208021",
+        "name": "Frame Polo Shirt SS",
+        "color_label": "Black",
+        "size_label": "S",
+        "url": "https://outlet.arcteryx.com/us/en/shop/mens/frame-polo-shirt-ss"
+    },
+    "https://outlet.arcteryx.com/us/en/shop/mens/frame-shirt-ls|M|BLACK": {
+        "price": 120.0,
+        "list_price": 200.0,
+        "stock_status": "InStock",
+        "in_stock": true,
+        "variant_id": "X000007258003",
+        "name": "Frame Shirt LS",
+        "color_label": "Black",
+        "size_label": "M",
+        "url": "https://outlet.arcteryx.com/us/en/shop/mens/frame-shirt-ls"
+    },
+    "https://outlet.arcteryx.com/us/en/shop/mens/frame-shirt-ls|S|BLACK": {
+        "price": 120.0,
+        "list_price": 200.0,
+        "stock_status": "InStock",
+        "in_stock": true,
+        "variant_id": "X000007258002",
+        "name": "Frame Shirt LS",
+        "color_label": "Black",
+        "size_label": "S",
+        "url": "https://outlet.arcteryx.com/us/en/shop/mens/frame-shirt-ls"
     }
 }
