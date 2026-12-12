@@ -652,6 +652,34 @@ class VivoBarefootTests(unittest.TestCase):
             {"name": "Primus Lite", "brand": "Vivobarefoot", "url": ""}))
 
 
+class XeroShoesTests(unittest.TestCase):
+    PROFILE = {"gender": "men", "shoe_eu": 43, "shoe_us": 9.5}
+
+    def product(self, name, sizes):
+        return {
+            "product_id": "x2", "name": name, "brand": "Xero Shoes",
+            "url": "https://www.sierra.com/xero-shoes-prio~p~x2/",
+            "price": 70.0, "composition": "", "sizes": sizes,
+            "merino_pct": 0, "shoe_material_pct": 0,
+        }
+
+    def test_mens_uses_9_5(self):
+        ok, _ = sierra.qualifies_for_alert(self.PROFILE, self.product("Xero Shoes Prio Men's", ["9", "9.5"]))
+        self.assertTrue(ok)
+        ok, _ = sierra.qualifies_for_alert(self.PROFILE, self.product("Xero Shoes Prio Men's", ["11"]))
+        self.assertFalse(ok)
+
+    def test_womens_uses_11(self):
+        ok, _ = sierra.qualifies_for_alert(self.PROFILE, self.product("Xero Shoes Prio Women's", ["11"]))
+        self.assertTrue(ok)
+        ok, _ = sierra.qualifies_for_alert(self.PROFILE, self.product("Xero Shoes Prio Women's", ["9.5"]))
+        self.assertFalse(ok)
+
+    def test_unknown_gender_accepts_either(self):
+        ok, _ = sierra.qualifies_for_alert(self.PROFILE, self.product("Xero Shoes Prio", ["11"]))
+        self.assertTrue(ok)
+
+
 class FitPreferredSizesTests(unittest.TestCase):
     def test_preferred_sizes_from_profile(self):
         self.assertEqual(fit.preferred_sizes(PROFILE, category="tops"), ["S", "M"])
