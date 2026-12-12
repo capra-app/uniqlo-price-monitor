@@ -10,6 +10,9 @@ import requests
 DISCORD_WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL")
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
+# When set, alerts are collected here and sent together by notify.py.
+NOTIFY_DIGEST_FILE = os.getenv("NOTIFY_DIGEST_FILE")
+NOTIFY_STORE = os.getenv("NOTIFY_STORE", "Uniqlo")
 
 STATE_FILE = os.getenv("STATE_FILE", "last_seen_prices.json")
 HEALTH_FILE = os.getenv("HEALTH_FILE", "monitor_health.json")
@@ -176,6 +179,11 @@ def record_failure(health, message):
 
 
 def send_notification(content):
+    if NOTIFY_DIGEST_FILE:
+        with open(NOTIFY_DIGEST_FILE, "a", encoding="utf-8") as handle:
+            handle.write(json.dumps({"store": NOTIFY_STORE, "content": content}) + "\n")
+        return
+
     if DRY_RUN:
         print(f"Dry run notification:\n{content}", flush=True)
         return

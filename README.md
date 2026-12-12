@@ -66,7 +66,13 @@ DRY_RUN=true python -u monitor.py
 
 ## GitHub Actions
 
-Runs **once daily** at 14:00 UTC (9:00 AM Colombia / COT) and on manual dispatch.
+Runs **once daily** at 9:00 AM Colombia (COT) and on manual dispatch. The daily trigger is an outside scheduler, a crontab entry on the `papermail` server (GitHub's own schedule runs hours late):
+
+```
+0 9 * * * /usr/bin/gh workflow run monitor.yml --repo capra-app/uniqlo-price-monitor >> $HOME/uniqlo-trigger.log 2>&1
+```
+
+All monitors' alerts are sent as one notification, grouped by store, after every job finishes (`notify.py`). A very large digest is split to fit Discord's length limit.
 
 Manual runs support **dry run** (workflow input) to test without notifications or state commits.
 
