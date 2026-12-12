@@ -14,6 +14,7 @@ from fit import (
     filter_sock_labels_by_fit,
     load_fit_profile,
     preferred_sizes,
+    shoe_target_matches_label,
     profile_gender,
 )
 from monitor import (
@@ -46,6 +47,12 @@ DOWN_OUTERWEAR_TOKENS = (
 LEATHER_CATEGORY_URL = (
     "https://www.sierra.com/s~leather-men/men~d~5284/?perPage=96"
 )
+
+# Vivo Barefoot is watched for both men's and women's listings in a fixed EU
+# size, independent of the fit profile and the leather/suede shoe rules.
+VIVO_CATEGORY_URL = "https://www.sierra.com/s~vivo-barefoot/?perPage=96"
+VIVO_SIZE_EU = float(os.getenv("SIERRA_VIVO_SIZE_EU", "42"))
+VIVO_TOKENS = ("vivobarefoot", "vivo barefoot", "vivo-barefoot")
 
 DEFAULT_CATEGORY_URLS = [
     "https://www.sierra.com/s~merino-wool-men/men~d~5284/?perPage=96",
@@ -140,7 +147,23 @@ def parse_category_urls():
         urls = [part.strip() for part in raw.split(";") if part.strip()]
     if shoe_alerts_enabled() and LEATHER_CATEGORY_URL not in urls:
         urls.append(LEATHER_CATEGORY_URL)
+    if VIVO_CATEGORY_URL not in urls:
+        urls.append(VIVO_CATEGORY_URL)
     return urls
+
+
+def is_vivo_item(item):
+    text = f"{item.get('name', '')} {item.get('brand', '')} {item.get('url', '')}".lower()
+    return any(token in text for token in VIVO_TOKENS)
+
+
+def vivo_matching_sizes(sizes):
+    target = {"shoe_eu": VIVO_SIZE_EU}
+    return [
+        str(label).strip()
+        for label in sizes
+        if shoe_target_matches_label(target, label)
+    ]
 
 
 def shoe_alerts_enabled():
@@ -469,6 +492,8 @@ def parse_composition(html):
 
 def uses_shoe_material_rules(name):
     text = name.lower()
+    if any(token in text for token in VIVO_TOKENS):
+        return False
     if "sock" in text:
         return False
     if "merino" in text:
@@ -487,6 +512,8 @@ def is_leather_shoe_listing(item):
 
 
 def material_label(product):
+    if is_vivo_item(product):
+        return "Vivo Barefoot"
     if uses_shoe_material_rules(product.get("name", "")):
         return f"{product.get('shoe_material_pct', 0):g}% leather/suede"
     down_fill_pct = product.get("down_fill_pct", 0)
@@ -833,6 +860,13 @@ def qualifies_for_alert(profile, product):
     if is_sock_product(product["name"], product.get("url", "")):
         return False, "socks excluded"
 
+    if is_vivo_item(product):
+        fit_sizes = vivo_matching_sizes(product.get("sizes") or [])
+        if not fit_sizes:
+            return False, f"no Vivo Barefoot EU {VIVO_SIZE_EU:g} in stock"
+        product["fit_sizes"] = fit_sizes
+        return True, "ok"
+
     if profile and profile_gender(profile) == "men":
         if not is_mens_product(product["name"], product["url"]):
             return False, "not men's"
@@ -926,6 +960,8 @@ def should_inspect_listing(item):
     if is_sock_product(item.get("name", ""), item.get("url", "")):
         return False
     text = f"{item.get('name', '')} {item.get('brand', '')} {item.get('url', '')}".lower()
+    if is_vivo_item(item):
+        return True
     if "merino" in text:
         return True
     if likely_down_listing(item):
