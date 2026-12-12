@@ -1153,10 +1153,12 @@ def main():
         product_id = product["product_id"]
         qualifies, reason = qualifies_for_alert(profile, product)
         fit_sizes = product.get("fit_sizes") or []
-        stock_text = ", ".join(fit_sizes) if fit_sizes else "no listed sizes"
+        stock_text = ", ".join(fit_sizes) if fit_sizes else "none matched"
+        available_text = ", ".join(product.get("sizes") or []) or "none parsed"
         print(
             f"  {product['name']}: ${format_price(product['price'])} · "
-            f"{material_label(product)} · sizes {stock_text} · {reason}",
+            f"{material_label(product)} · matched sizes {stock_text} "
+            f"(available: {available_text}) · {reason}",
             flush=True,
         )
         if not qualifies:
