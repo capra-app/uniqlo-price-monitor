@@ -1,9 +1,8 @@
 name: Uniqlo Price Monitor
 
+# Triggered daily at 9:00 AM Colombia by an outside scheduler (cron on the
+# papermail server), because GitHub's own schedule runs hours late.
 on:
-  schedule:
-    # 09:00 Colombia (COT, UTC-5) → 14:00 UTC
-    - cron: '0 14 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -60,6 +59,8 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
+          NOTIFY_STORE: "Uniqlo"
+          NOTIFY_DIGEST_FILE: digest-main.jsonl
         run: python -u monitor.py
 
       - name: Run Arc'teryx Monitor
@@ -69,6 +70,8 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
+          NOTIFY_STORE: "Arc'teryx"
+          NOTIFY_DIGEST_FILE: digest-main.jsonl
         run: python -u arcteryx_monitor.py
 
       - name: Run IKEA Monitor
@@ -78,6 +81,8 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
+          NOTIFY_STORE: "IKEA"
+          NOTIFY_DIGEST_FILE: digest-main.jsonl
         run: python -u ikea_monitor.py
 
       - name: Commit monitor state
@@ -100,19 +105,13 @@ jobs:
           echo "Failed to push monitor state after retries"
           exit 1
 
-      - name: Notify on workflow failure
-        if: failure()
-        env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-        run: |
-          if [ -z "$DISCORD_WEBHOOK_URL" ]; then
-            echo "No Discord webhook configured for failure alerts."
-            exit 0
-          fi
-          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          curl -sS -X POST "$DISCORD_WEBHOOK_URL" \
-            -H "Content-Type: application/json" \
-            -d "{\"content\":\"Uniqlo monitor workflow failed: ${RUN_URL}\",\"flags\":4}"
+      - name: Upload alerts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: digest-main
+          path: digest-main.jsonl
+          if-no-files-found: ignore
 
   run-sierra:
     # macOS runners have better residential-like IP reputation and real Chrome,
@@ -149,6 +148,8 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
+          NOTIFY_STORE: "Sierra"
+          NOTIFY_DIGEST_FILE: digest-sierra.jsonl
           SIERRA_BROWSER_CHANNEL: chrome
           SIERRA_BROWSER_HEADLESS: "false"
           SIERRA_BROWSER_SELECTOR_TIMEOUT_MS: "180000"
@@ -177,16 +178,43 @@ jobs:
           echo "Failed to push Sierra state after retries"
           exit 1
 
-      - name: Notify on Sierra failure
-        if: failure()
+      - name: Upload alerts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: digest-sierra
+          path: digest-sierra.jsonl
+          if-no-files-found: ignore
+
+  notify:
+    needs: [run-monitor, run-sierra]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install Dependencies
+        run: pip install -r requirements.txt
+
+      - name: Download alerts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: digest-*
+          merge-multiple: true
+
+      - name: Send one notification
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-        run: |
-          if [ -z "$DISCORD_WEBHOOK_URL" ]; then
-            echo "No Discord webhook configured for failure alerts."
-            exit 0
-          fi
-          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          curl -sS -X POST "$DISCORD_WEBHOOK_URL" \
-            -H "Content-Type: application/json" \
-            -d "{\"content\":\"Sierra monitor failed: ${RUN_URL}\",\"flags\":4}"
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
+          FAILED_RUN_URL: ${{ (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) && format('{0}/{1}/actions/runs/{2}', github.server_url, github.repository, github.run_id) || '' }}
+        run: python -u notify.py
