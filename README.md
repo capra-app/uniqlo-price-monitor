@@ -66,7 +66,7 @@ DRY_RUN=true python -u monitor.py
 
 ## GitHub Actions
 
-Runs **once daily** at 21:00 UTC (4:00 PM Colombia / COT) and on manual dispatch.
+Runs **once daily** at 14:00 UTC (9:00 AM Colombia / COT) and on manual dispatch.
 
 Manual runs support **dry run** (workflow input) to test without notifications or state commits.
 
