@@ -134,7 +134,10 @@ SIZE_PROPERTY_LABEL_RE = re.compile(
     r'|title="\s*SIZE\s*"[^>]*id="property(\d+)Label"',
     re.I,
 )
-IN_STOCK_AVAILABILITY = frozenset({"instock"})
+# Sierra styles low-stock sizes ("Almost Gone", "Only 1 left") as text-error;
+# they are still buyable.
+IN_STOCK_AVAILABILITY = frozenset({"instock", "text-error"})
+UNAVAILABLE_MESSAGE_RE = re.compile(r"out of stock|sold out|unavailable|coming soon", re.I)
 BRAND_NAME_RE = re.compile(
     r"\[([^\]]+)\]\(https://www\.sierra\.com/[^)]*~p~[a-z0-9]+",
     re.I,
@@ -767,6 +770,8 @@ def parse_taffy_in_stock_sizes(html):
     prop_re = re.compile(rf'{re.escape(prop_key)}\s*:\s*"([^"]*)"', re.I)
     css_re = re.compile(r'availabilityCss\s*:\s*"([^"]*)"', re.I)
 
+    msg_re = re.compile(r'availabilityMsg\s*:\s*"([^"]*)"', re.I)
+
     sizes = []
     for record in TAFFY_RECORD_RE.finditer(match.group(1)):
         chunk = record.group(1)
@@ -774,6 +779,9 @@ def parse_taffy_in_stock_sizes(html):
         if not css_match:
             continue
         if css_match.group(1).strip().lower() not in IN_STOCK_AVAILABILITY:
+            continue
+        msg_match = msg_re.search(chunk)
+        if msg_match and UNAVAILABLE_MESSAGE_RE.search(msg_match.group(1)):
             continue
         size_match = prop_re.search(chunk)
         if not size_match:
@@ -1153,10 +1161,12 @@ def main():
         product_id = product["product_id"]
         qualifies, reason = qualifies_for_alert(profile, product)
         fit_sizes = product.get("fit_sizes") or []
-        stock_text = ", ".join(fit_sizes) if fit_sizes else "no listed sizes"
+        stock_text = ", ".join(fit_sizes) if fit_sizes else "none matched"
+        available_text = ", ".join(product.get("sizes") or []) or "none parsed"
         print(
             f"  {product['name']}: ${format_price(product['price'])} · "
-            f"{material_label(product)} · sizes {stock_text} · {reason}",
+            f"{material_label(product)} · matched sizes {stock_text} "
+            f"(available: {available_text}) · {reason}",
             flush=True,
         )
         if not qualifies:
