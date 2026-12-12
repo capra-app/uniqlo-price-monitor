@@ -54,6 +54,12 @@ VIVO_CATEGORY_URL = "https://www.sierra.com/s~vivo-barefoot/?perPage=96"
 VIVO_SIZE_EU = float(os.getenv("SIERRA_VIVO_SIZE_EU", "42"))
 VIVO_TOKENS = ("vivobarefoot", "vivo barefoot", "vivo-barefoot")
 
+# Xero Shoes: US 9.5 for men's, US 11 for women's (unknown gender: either).
+XERO_CATEGORY_URL = "https://www.sierra.com/s~xero-shoes/?perPage=96"
+XERO_MENS_SIZE_US = float(os.getenv("SIERRA_XERO_MENS_SIZE_US", "9.5"))
+XERO_WOMENS_SIZE_US = float(os.getenv("SIERRA_XERO_WOMENS_SIZE_US", "11"))
+XERO_TOKENS = ("xero shoes", "xero-shoes", "xeroshoes")
+
 DEFAULT_CATEGORY_URLS = [
     "https://www.sierra.com/s~merino-wool-men/men~d~5284/?perPage=96",
     "https://www.sierra.com/s~down-men/men~d~5284/?perPage=96",
@@ -149,7 +155,42 @@ def parse_category_urls():
         urls.append(LEATHER_CATEGORY_URL)
     if VIVO_CATEGORY_URL not in urls:
         urls.append(VIVO_CATEGORY_URL)
+    if XERO_CATEGORY_URL not in urls:
+        urls.append(XERO_CATEGORY_URL)
     return urls
+
+
+def is_xero_item(item):
+    text = f"{item.get('name', '')} {item.get('brand', '')} {item.get('url', '')}".lower()
+    return any(token in text for token in XERO_TOKENS) or bool(
+        re.search(r"\bxero\b", text)
+    )
+
+
+def xero_gender(item):
+    text = f"{item.get('name', '')} {item.get('url', '')}".lower().replace("-", " ")
+    womens = bool(re.search(r"\bwomen'?s?\b", text))
+    mens = bool(re.search(r"\bmen'?s?\b", text.replace("women", "")))
+    if womens and not mens:
+        return "women"
+    if mens and not womens:
+        return "men"
+    return None
+
+
+def xero_matching_sizes(item):
+    gender = xero_gender(item)
+    targets = []
+    if gender in (None, "men"):
+        targets.append(XERO_MENS_SIZE_US)
+    if gender in (None, "women"):
+        targets.append(XERO_WOMENS_SIZE_US)
+    matches = []
+    for label in item.get("sizes") or []:
+        numbers = [float(n) for n in re.findall(r"\d+(?:\.\d+)?", str(label))]
+        if any(abs(n - t) < 1e-9 for n in numbers for t in targets):
+            matches.append(str(label).strip())
+    return matches
 
 
 def is_vivo_item(item):
@@ -492,7 +533,7 @@ def parse_composition(html):
 
 def uses_shoe_material_rules(name):
     text = name.lower()
-    if any(token in text for token in VIVO_TOKENS):
+    if any(token in text for token in VIVO_TOKENS) or is_xero_item({"name": name}):
         return False
     if "sock" in text:
         return False
@@ -514,6 +555,8 @@ def is_leather_shoe_listing(item):
 def material_label(product):
     if is_vivo_item(product):
         return "Vivo Barefoot"
+    if is_xero_item(product):
+        return "Xero Shoes"
     if uses_shoe_material_rules(product.get("name", "")):
         return f"{product.get('shoe_material_pct', 0):g}% leather/suede"
     down_fill_pct = product.get("down_fill_pct", 0)
@@ -860,6 +903,13 @@ def qualifies_for_alert(profile, product):
     if is_sock_product(product["name"], product.get("url", "")):
         return False, "socks excluded"
 
+    if is_xero_item(product):
+        fit_sizes = xero_matching_sizes(product)
+        if not fit_sizes:
+            return False, "no Xero Shoes size in stock"
+        product["fit_sizes"] = fit_sizes
+        return True, "ok"
+
     if is_vivo_item(product):
         fit_sizes = vivo_matching_sizes(product.get("sizes") or [])
         if not fit_sizes:
@@ -960,7 +1010,7 @@ def should_inspect_listing(item):
     if is_sock_product(item.get("name", ""), item.get("url", "")):
         return False
     text = f"{item.get('name', '')} {item.get('brand', '')} {item.get('url', '')}".lower()
-    if is_vivo_item(item):
+    if is_vivo_item(item) or is_xero_item(item):
         return True
     if "merino" in text:
         return True
