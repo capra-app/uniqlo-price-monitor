@@ -207,6 +207,7 @@ python -u zara_monitor.py
 - **down outerwear** has at least **70% down fill** in the insulation line
 - **shoes** (not socks) need at least **50% leather and/or suede** combined
 - your sizes are in stock (tops/bottoms `M` and waist `30/31`; **shoes** matched to your shoe size US `9.5` / EU `43`)
+- **Vivo Barefoot** shoes (men's and women's) are always watched in **EU 42** (`SIERRA_VIVO_SIZE_EU`), skipping the fit-profile and leather/suede rules
 - the item is new since the last run, or the price drops
 
 Default categories: [men's merino wool](https://www.sierra.com/s~merino-wool-men/men~d~5284/?perPage=96) and [men's down](https://www.sierra.com/s~down-men/men~d~5284/?perPage=96)

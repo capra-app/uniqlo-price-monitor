@@ -627,6 +627,31 @@ class SierraMonitorTests(unittest.TestCase):
         reset_page.assert_called_once()
 
 
+class VivoBarefootTests(unittest.TestCase):
+    PROFILE = {"gender": "men", "shoe_eu": 43, "shoe_us": 9.5}
+
+    def product(self, name, sizes):
+        return {
+            "product_id": "x1", "name": name, "brand": "Vivobarefoot",
+            "url": "https://www.sierra.com/vivobarefoot-primus~p~x1/",
+            "price": 80.0, "composition": "", "sizes": sizes,
+            "merino_pct": 0, "shoe_material_pct": 0,
+        }
+
+    def test_vivo_size_42_qualifies_regardless_of_gender_or_material(self):
+        for name in ("Primus Lite Women's", "Gobi Men's"):
+            ok, _ = sierra.qualifies_for_alert(self.PROFILE, self.product(name, ["41", "42"]))
+            self.assertTrue(ok, name)
+
+    def test_vivo_other_sizes_do_not_qualify(self):
+        ok, _ = sierra.qualifies_for_alert(self.PROFILE, self.product("Primus", ["41", "43"]))
+        self.assertFalse(ok)
+
+    def test_vivo_listing_is_inspected(self):
+        self.assertTrue(sierra.should_inspect_listing(
+            {"name": "Primus Lite", "brand": "Vivobarefoot", "url": ""}))
+
+
 class FitPreferredSizesTests(unittest.TestCase):
     def test_preferred_sizes_from_profile(self):
         self.assertEqual(fit.preferred_sizes(PROFILE, category="tops"), ["S", "M"])
