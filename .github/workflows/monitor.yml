@@ -2,8 +2,8 @@ name: Uniqlo Price Monitor
 
 on:
   schedule:
-    # 16:00 Colombia (COT, UTC-5) → 21:00 UTC
-    - cron: '0 21 * * *'
+    # 09:00 Colombia (COT, UTC-5) → 14:00 UTC
+    - cron: '0 14 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
