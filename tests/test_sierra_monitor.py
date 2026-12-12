@@ -680,6 +680,17 @@ class XeroShoesTests(unittest.TestCase):
         self.assertTrue(ok)
 
 
+class LowStockSizeTests(unittest.TestCase):
+    def test_low_stock_sizes_count_as_available(self):
+        html = """<label id="property2Label" title="SIZE">
+        <script>var skus = new TAFFY([
+        { property1: "01", property2: "41", availabilityMsg: "Almost Gone", availabilityCss: "text-error" },
+        { property1: "01", property2: "42", availabilityMsg: "Order Soon! Only 1 left in stock!", availabilityCss: "text-error" },
+        { property1: "01", property2: "43", availabilityMsg: "Out of Stock", availabilityCss: "text-error" }
+        ]);</script>"""
+        self.assertEqual(sierra.parse_available_sizes(html), ["41", "42"])
+
+
 class FitPreferredSizesTests(unittest.TestCase):
     def test_preferred_sizes_from_profile(self):
         self.assertEqual(fit.preferred_sizes(PROFILE, category="tops"), ["S", "M"])
