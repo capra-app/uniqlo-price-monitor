@@ -1124,11 +1124,11 @@
     },
     "E482883-000_09_S": {
         "price": 29.9,
-        "on_sale": true
+        "on_sale": false
     },
     "E482883-000_09_M": {
         "price": 29.9,
-        "on_sale": true
+        "on_sale": false
     },
     "E482883-000_39_M": {
         "price": 29.9,
@@ -1172,7 +1172,7 @@
     },
     "E488760-000_09_M": {
         "price": 39.9,
-        "on_sale": false
+        "on_sale": true
     },
     "E488760-000_30_S": {
         "price": 39.9,
@@ -1367,11 +1367,11 @@
     },
     "E488181-000_07_S": {
         "price": 49.9,
-        "on_sale": false
+        "on_sale": true
     },
     "E488181-000_07_M": {
         "price": 49.9,
-        "on_sale": true
+        "on_sale": false
     },
     "E488181-000_09_S": {
         "price": 49.9,
@@ -1379,7 +1379,7 @@
     },
     "E488181-000_09_M": {
         "price": 49.9,
-        "on_sale": false
+        "on_sale": true
     },
     "E488181-000_69_S": {
         "price": 49.9,
@@ -1475,7 +1475,7 @@
     },
     "E487487-000_39_M": {
         "price": 29.9,
-        "on_sale": false
+        "on_sale": true
     },
     "E487487-000_79_S": {
         "price": 29.9,
@@ -1583,7 +1583,7 @@
     },
     "E486071-000_78_M": {
         "price": 39.9,
-        "on_sale": true
+        "on_sale": false
     },
     "__product__E487175-000": {
         "seen": true
@@ -1611,7 +1611,7 @@
     },
     "E486087-000_31_M": {
         "price": 29.9,
-        "on_sale": true
+        "on_sale": false
     },
     "E486086-000_04_S": {
         "price": 29.9,
@@ -1643,7 +1643,7 @@
     },
     "E486086-000_41_M": {
         "price": 29.9,
-        "on_sale": false
+        "on_sale": true
     },
     "E486086-000_55_S": {
         "price": 29.9,
@@ -1897,7 +1897,17 @@
         "price": 49.9,
         "on_sale": false
     },
-    "__product__E491206-000": {
+    "E486818-000_07_M": {
+        "price": 59.9,
+        "on_sale": true
+    },
+    "__product__E486818-000": {
+        "seen": true
+    },
+    "__product__E486816-000": {
+        "seen": true
+    },
+    "__product__E450536-000": {
         "seen": true
     }
 }
