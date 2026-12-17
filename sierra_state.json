@@ -25,19 +25,6 @@
         "name": "Mountain Hardwear Ghost Whisperer Down Jacket",
         "url": "https://www.sierra.com/mountain-hardwear-ghost-whisperer-down-jacket-800-fill-power~p~149c6/"
     },
-    "18f86": {
-        "price": 75.0,
-        "compare_at": 210.0,
-        "merino_pct": 100.0,
-        "shoe_material_pct": 0.0,
-        "down_fill_pct": 0.0,
-        "fill_power": 0,
-        "fit_sizes": [
-            "M"
-        ],
-        "name": "Icebreaker 260 Quantum IV Hoodie",
-        "url": "https://www.sierra.com/icebreaker-260-quantum-iv-hoodie-merino-wool-full-zip~p~18f86/"
-    },
     "9pytx": {
         "price": 49.99,
         "compare_at": 85.0,
@@ -154,18 +141,5 @@
         ],
         "name": "Xero Shoes Aqua X Sport Shoes (For Women)",
         "url": "https://www.sierra.com/xero-shoes-aqua-x-sport-shoes-for-women~p~9nmfw/"
-    },
-    "9pyuf": {
-        "price": 49.99,
-        "compare_at": 85.0,
-        "merino_pct": 100.0,
-        "shoe_material_pct": 0.0,
-        "down_fill_pct": 0.0,
-        "fill_power": 0,
-        "fit_sizes": [
-            "M"
-        ],
-        "name": "Icebreaker 175 Everyday Base Layer Leggings",
-        "url": "https://www.sierra.com/icebreaker-175-everyday-base-layer-leggings-merino-wool~p~9pyuf/"
     }
 }
