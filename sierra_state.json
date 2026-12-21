@@ -1,17 +1,4 @@
 {
-    "149c6": {
-        "price": 149.99,
-        "compare_at": 260.0,
-        "merino_pct": 0.0,
-        "shoe_material_pct": 0.0,
-        "down_fill_pct": 90.0,
-        "fill_power": 800,
-        "fit_sizes": [
-            "M"
-        ],
-        "name": "Mountain Hardwear Ghost Whisperer Down Jacket",
-        "url": "https://www.sierra.com/mountain-hardwear-ghost-whisperer-down-jacket-800-fill-power~p~149c6/"
-    },
     "9pytx": {
         "price": 49.99,
         "compare_at": 85.0,
@@ -63,19 +50,6 @@
         ],
         "name": "VivoBarefoot Tracker AT Hiking Boots (For Women)",
         "url": "https://www.sierra.com/vivobarefoot-tracker-at-hiking-boots-for-women~p~126g8/"
-    },
-    "126h0": {
-        "price": 99.99,
-        "compare_at": 220.0,
-        "merino_pct": 0.0,
-        "shoe_material_pct": 50.0,
-        "down_fill_pct": 0.0,
-        "fill_power": 0,
-        "fit_sizes": [
-            "42"
-        ],
-        "name": "VivoBarefoot Tracker AT Hiking Boots (For Women)",
-        "url": "https://www.sierra.com/vivobarefoot-tracker-at-hiking-boots-leather-for-women~p~126h0/"
     },
     "9vucd": {
         "price": 43.0,
