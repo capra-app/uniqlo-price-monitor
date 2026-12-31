@@ -891,7 +891,7 @@
     },
     "E460939-000_69_M": {
         "price": 29.9,
-        "on_sale": true
+        "on_sale": false
     },
     "__product__E450544-000": {
         "seen": true
@@ -981,19 +981,19 @@
         "on_sale": false
     },
     "E450543-000_27_S": {
-        "price": 69.9,
+        "price": 99.9,
         "on_sale": false
     },
     "E450543-000_27_M": {
-        "price": 69.9,
+        "price": 99.9,
         "on_sale": false
     },
     "E450543-000_32_S": {
-        "price": 69.9,
+        "price": 99.9,
         "on_sale": false
     },
     "E450543-000_32_M": {
-        "price": 69.9,
+        "price": 99.9,
         "on_sale": false
     },
     "E450543-000_38_S": {
@@ -1005,11 +1005,11 @@
         "on_sale": false
     },
     "E450543-000_41_S": {
-        "price": 69.9,
+        "price": 99.9,
         "on_sale": false
     },
     "E450543-000_41_M": {
-        "price": 69.9,
+        "price": 99.9,
         "on_sale": false
     },
     "E450543-000_58_S": {
@@ -1021,11 +1021,11 @@
         "on_sale": false
     },
     "E450543-000_66_S": {
-        "price": 69.9,
+        "price": 99.9,
         "on_sale": false
     },
     "E450543-000_66_M": {
-        "price": 69.9,
+        "price": 99.9,
         "on_sale": false
     },
     "E450543-000_69_S": {
@@ -1037,27 +1037,27 @@
         "on_sale": false
     },
     "E450543-000_72_S": {
-        "price": 69.9,
+        "price": 99.9,
         "on_sale": false
     },
     "E450543-000_72_M": {
-        "price": 69.9,
+        "price": 99.9,
         "on_sale": false
     },
     "E450543-000_76_S": {
-        "price": 69.9,
+        "price": 99.9,
         "on_sale": false
     },
     "E450543-000_76_M": {
-        "price": 69.9,
+        "price": 99.9,
         "on_sale": false
     },
     "E450543-000_15_S": {
-        "price": 69.9,
+        "price": 99.9,
         "on_sale": false
     },
     "E450543-000_15_M": {
-        "price": 69.9,
+        "price": 99.9,
         "on_sale": false
     },
     "E484875-000_32_S": {
@@ -1128,7 +1128,7 @@
     },
     "E482883-000_09_M": {
         "price": 29.9,
-        "on_sale": false
+        "on_sale": true
     },
     "E482883-000_39_M": {
         "price": 29.9,
@@ -1140,7 +1140,7 @@
     },
     "E482883-000_58_M": {
         "price": 29.9,
-        "on_sale": false
+        "on_sale": true
     },
     "E465185-000_18_S": {
         "price": 24.9,
@@ -1242,16 +1242,16 @@
         "on_sale": false
     },
     "E450543-000_56_S": {
-        "price": 69.9,
+        "price": 99.9,
         "on_sale": false
     },
     "E450543-000_56_M": {
-        "price": 69.9,
+        "price": 99.9,
         "on_sale": false
     },
     "E450544-000_09_M": {
         "price": 79.9,
-        "on_sale": true
+        "on_sale": false
     },
     "E450544-000_68_S": {
         "price": 79.9,
@@ -1283,7 +1283,7 @@
     },
     "E450544-000_09_S": {
         "price": 79.9,
-        "on_sale": false
+        "on_sale": true
     },
     "E450544-000_14_S": {
         "price": 79.9,
@@ -1310,16 +1310,16 @@
         "on_sale": false
     },
     "E474146-000_09_M": {
-        "price": 129.9,
-        "on_sale": false
+        "price": 99.9,
+        "on_sale": true
     },
     "E474146-000_39_S": {
         "price": 99.9,
         "on_sale": false
     },
     "E474146-000_39_M": {
-        "price": 129.9,
-        "on_sale": false
+        "price": 99.9,
+        "on_sale": true
     },
     "E474146-000_55_S": {
         "price": 99.9,
@@ -1344,9 +1344,6 @@
         "seen": true
     },
     "__product__E487936-000": {
-        "seen": true
-    },
-    "__product__E487207-000": {
         "seen": true
     },
     "__product__E488181-000": {
@@ -1396,7 +1393,7 @@
     },
     "E487488-000_57_M": {
         "price": 29.9,
-        "on_sale": true
+        "on_sale": false
     },
     "E487488-000_69_M": {
         "price": 29.9,
@@ -1417,10 +1414,6 @@
     "E489492-000_39_M": {
         "price": 39.9,
         "on_sale": true
-    },
-    "E487207-000_34_30": {
-        "price": 29.9,
-        "on_sale": false
     },
     "E487936-000_09_S": {
         "price": 59.9,
@@ -1486,21 +1479,9 @@
         "price": 49.9,
         "on_sale": false
     },
-    "E487207-000_09_30": {
-        "price": 19.9,
-        "on_sale": true
-    },
-    "E487207-000_09_31": {
-        "price": 29.9,
-        "on_sale": false
-    },
-    "E487207-000_34_31": {
-        "price": 19.9,
-        "on_sale": false
-    },
     "E486071-000_04_S": {
         "price": 39.9,
-        "on_sale": true
+        "on_sale": false
     },
     "E486071-000_04_M": {
         "price": 39.9,
@@ -1556,7 +1537,7 @@
     },
     "E486071-000_78_M": {
         "price": 39.9,
-        "on_sale": false
+        "on_sale": true
     },
     "__product__E487175-000": {
         "seen": true
@@ -1577,7 +1558,7 @@
     },
     "E486087-000_31_S": {
         "price": 29.9,
-        "on_sale": false
+        "on_sale": true
     },
     "E486087-000_31_M": {
         "price": 29.9,
@@ -1597,7 +1578,7 @@
     },
     "E486086-000_12_M": {
         "price": 29.9,
-        "on_sale": false
+        "on_sale": true
     },
     "E486086-000_27_S": {
         "price": 29.9,
@@ -1609,7 +1590,7 @@
     },
     "E486086-000_41_S": {
         "price": 29.9,
-        "on_sale": false
+        "on_sale": true
     },
     "E486086-000_41_M": {
         "price": 29.9,
@@ -1617,7 +1598,7 @@
     },
     "E486086-000_55_S": {
         "price": 29.9,
-        "on_sale": false
+        "on_sale": true
     },
     "E486086-000_55_M": {
         "price": 29.9,
@@ -1629,7 +1610,7 @@
     },
     "E486086-000_69_M": {
         "price": 29.9,
-        "on_sale": true
+        "on_sale": false
     },
     "__product__E491363-000": {
         "seen": true
@@ -1878,7 +1859,11 @@
     "__product__E455486-000": {
         "seen": true
     },
-    "__product__E486818-000": {
+    "E487258-000_06_S": {
+        "price": 19.9,
+        "on_sale": true
+    },
+    "__product__E487258-000": {
         "seen": true
     }
 }
