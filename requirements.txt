@@ -1,2 +1,2 @@
-patchright==1.52.5
+patchright==1.66.1
 requests==2.32.3
